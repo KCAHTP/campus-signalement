@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Report from './pages/Report'
 import { flushQueue } from './lib/sync'
 import Track from './pages/Track'
+import Admin from './pages/Admin'
 
 export default function App() {
   useEffect(() => {
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/" element={<Report />} />
         <Route path="/suivi" element={<Track />} />
         <Route path="/suivi/:code" element={<Track />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </BrowserRouter>
   )
