@@ -3,6 +3,7 @@ import imageCompression from 'browser-image-compression'
 import { genererCode } from '../lib/code'
 import { addPending, isPending } from '../lib/queue'
 import { flushQueue, etat } from '../lib/sync'
+import { Link } from 'react-router-dom'
 
 const CATEGORIES = [
   ['electricite', 'Électricité'],
@@ -93,6 +94,12 @@ export default function Report() {
           <p className="mt-4 text-sm text-slate-400">
             Note-le ou fais une capture d'écran. Il te permet de suivre l'état du problème.
           </p>
+          <Link
+            to={`/suivi/${resultat.code}`}
+            className="mt-4 block text-emerald-400 underline text-sm"
+          >
+            Voir le statut de ce signalement
+          </Link>
           {resultat.enAttente && (
             <>
               <p className="mt-6 rounded-lg bg-amber-500/20 p-3 text-amber-300 text-sm">
@@ -122,6 +129,10 @@ export default function Report() {
     <main className="min-h-screen bg-slate-900 text-white p-4">
       <form onSubmit={soumettre} className="mx-auto w-full max-w-md space-y-5">
         <h1 className="text-2xl font-bold pt-4">Signaler un problème</h1>
+
+        <Link to="/suivi" className="block text-sm text-slate-400 underline">
+          J'ai déjà un code de suivi
+        </Link>
 
         <div>
           <label className="block mb-1 text-sm text-slate-300">Catégorie</label>
