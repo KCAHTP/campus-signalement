@@ -107,11 +107,6 @@ export default function Report() {
                 et partira tout seul dès que la connexion revient. Garde cette page ouverte
                 ou reviens sur le site plus tard.
               </p>
-              {resultat.erreurTech && (
-                <p className="mt-2 text-xs font-mono text-red-400 break-words">
-                  {resultat.erreurTech}
-                </p>
-              )}
             </>
           )}
           <button
